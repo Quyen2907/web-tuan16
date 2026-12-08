@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý khóa học | Admin</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+:root {
+  --primary: #5145e5;
+  --dark: #20264a;
+  --bg: #f4f6fc;
+  --muted: #8991a8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #252b45;
+  margin: 0;
+}
+
+.page-top {
+  background: linear-gradient(115deg,#20234e,#5145e5,#7667f5);
+  color: white;
+  padding: 35px 0 85px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-top:after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 60px solid rgba(255,255,255,.07);
+  border-radius: 50%;
+  right: 5%;
+  top: -190px;
+}
+
+.page-top h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.page-top p {
+  opacity: .8;
+  margin: 0;
+}
+
+.main-container {
+  margin-top: -48px;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 60px;
+}
+
+.stats {
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(35,40,90,.06);
+  margin-bottom: 15px;
+  transition: .25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  margin-bottom: 12px;
+  background: #efedff;
+  color: var(--primary);
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  font-weight: 800;
+  margin: 3px 0;
+}
+
+.stat-card p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.main-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(35,40,90,.06);
+}
+
+.nav-tabs {
+  border-bottom: 1px solid #e9eaf2;
+  margin-bottom: 25px;
+}
+
+.nav-tabs>li>a {
+  border: none !important;
+  color: #7b8299;
+  font-weight: 600;
+  padding: 15px 20px;
+  transition: .2s;
+}
+
+.nav-tabs>li.active>a,
+.nav-tabs>li.active>a:hover {
+  color: var(--primary);
+  border: none !important;
+  border-bottom: 3px solid var(--primary) !important;
+  background: transparent;
+}
+
+.tab-pane h3 {
+  font-weight: 750;
+  margin-top: 15px;
+}
+
+.info-box {
+  background: #f8f9ff;
+  border: 1px solid #eceeff;
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 20px;
+  transition: .2s;
+}
+
+.info-box:hover {
+  border-color: #c7c1ff;
+  transform: translateY(-3px);
+}
+
+.info-box h4 {
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  border-radius: 9px;
+  padding: 9px 15px;
+  transition: .2s;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: #4034c7;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  max-width: 300px;
+  position: relative;
+}
+
+.search-box input {
+  border-radius: 9px;
+  height: 40px;
+  box-shadow: none;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  background: #f6f7fc;
+}
+
+.table thead th {
+  color: #727b94;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 15px !important;
+  border-bottom: none !important;
+}
+
+.table tbody td {
+  padding: 16px 15px !important;
+  vertical-align: middle !important;
+}
+
+.table tbody tr {
+  transition: .2s;
+}
+
+.table tbody tr:hover {
+  background: #f8f8ff;
+}
+
+.course-code {
+  color: var(--primary);
+  font-weight: 750;
+}
+
+.price {
+  font-weight: 700;
+  color: #242b48;
+}
+
+.status {
+  background: #e8f9f0;
+  color: #15975c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.action-btn {
+  padding: 6px 9px;
+  margin-right: 4px;
+}
+
+.modal-content {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #0002;
+}
+
+.modal-header {
+  background: #f7f7ff;
+  padding: 20px;
+}
+
+.modal-title {
+  font-weight: 750;
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.modal-footer {
+  border-top: 1px solid #eee;
+  padding: 15px 20px;
+}
+
+.form-control {
+  border-radius: 9px;
+  height: 42px;
+  box-shadow: none;
+}
+
+.footer {
+  text-align: center;
+  color: #9299ac;
+  padding: 25px;
+}
+
+@media(max-width:767px) {
+  .page-top h1 { font-size: 25px; }
+  .main-card { padding: 15px; }
+  .toolbar { align-items: stretch; }
+  .search-box { max-width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="page-top">
+  <div class="container">
+    <h1>Quản lý khóa học</h1>
+    <p>Hệ thống quản lý và theo dõi danh sách khóa học</p>
+  </div>
+</header>
+
+<main class="container main-container">
+
+  <!-- THỐNG KÊ -->
+  <div class="row stats">
+
+    <div class="col-sm-4">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <h2>05</h2>
+        <p>Tổng số khóa học</p>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <h2>120</h2>
+        <p>Học viên đăng ký</p>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <h2>8.7M</h2>
+        <p>Tổng học phí minh họa</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- THÔNG BÁO -->
+  <div class="alert alert-info alert-dismissable">
+    <button type="button" class="close" data-dismiss="alert">
+      &times;
+    </button>
+    <span class="glyphicon glyphicon-info-sign"></span>
+    Chào mừng bạn đến hệ thống quản lý khóa học!
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="main-card">
+
+    <ul class="nav nav-tabs" role="tablist">
+
+      <li class="active">
+        <a href="#tab-info" data-toggle="tab">
+          <span class="glyphicon glyphicon-dashboard"></span>
+          Thông tin
+        </a>
+      </li>
+
+      <li>
+        <a href="#tab-list" data-toggle="tab">
+          <span class="glyphicon glyphicon-list"></span>
+          Danh sách
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- TAB THÔNG TIN -->
+      <div id="tab-info" class="tab-pane fade in active">
+
+        <h3>Tổng quan hệ thống</h3>
+
+        <p class="muted">
+          Theo dõi và quản lý các khóa học đang có trong hệ thống.
+        </p>
+
+        <div class="row">
+
+          <div class="col-sm-6">
+            <div class="info-box">
+              <div class="stat-icon">📖</div>
+              <h4>Quản lý khóa học</h4>
+              <p class="muted">
+                Xem thông tin mã khóa, tên khóa học,
+                thời lượng và học phí.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <div class="info-box">
+              <div class="stat-icon">⚙️</div>
+              <h4>Quản lý dữ liệu</h4>
+              <p class="muted">
+                Thực hiện các thao tác thêm, chỉnh sửa
+                và xóa khóa học.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:25px">
+          <button class="btn btn-primary"
+            onclick="$('.nav-tabs a[href=\'#tab-list\']').tab('show')">
+            Xem danh sách khóa học
+            <span class="glyphicon glyphicon-arrow-right"></span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- TAB DANH SÁCH -->
+      <div id="tab-list" class="tab-pane fade">
+
+        <div class="toolbar">
+
+          <div>
+            <h3 style="margin-top:0">Danh sách khóa học</h3>
+            <p class="muted">Quản lý thông tin các khóa học.</p>
+          </div>
+
+          <button class="btn btn-primary"
+            data-toggle="modal" data-target="#courseModal"
+            onclick="newCourse()">
+            <span class="glyphicon glyphicon-plus"></span>
+            Thêm khóa học
+          </button>
+
+        </div>
+
+        <div class="search-box">
+          <input id="searchInput" class="form-control"
+            placeholder="Tìm kiếm khóa học...">
+        </div>
+
+        <div class="table-responsive" style="margin-top:20px">
+
+          <table class="table table-hover">
+
+            <thead>
+              <tr>
+                <th>Mã khóa</th>
+                <th>Tên khóa học</th>
+                <th>Thời lượng</th>
+                <th>Học phí</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+
+            <tbody id="courseTable">
+
+              <tr>
+                <td class="course-code">IT101</td>
+                <td>Lập trình HTML & CSS</td>
+                <td>30 giờ</td>
+                <td class="price">1.500.000 đ</td>
+                <td><span class="status">Đang mở</span></td>
+                <td>
+                  <button class="btn btn-primary btn-xs action-btn"
+                    onclick="editCourse(this)">Sửa</button>
+                  <button class="btn btn-danger btn-xs"
+                    onclick="deleteCourse(this)">Xóa</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="course-code">IT102</td>
+                <td>Bootstrap cơ bản</td>
+                <td>20 giờ</td>
+                <td class="price">1.200.000 đ</td>
+                <td><span class="status">Đang mở</span></td>
+                <td>
+                  <button class="btn btn-primary btn-xs action-btn"
+                    onclick="editCourse(this)">Sửa</button>
+                  <button class="btn btn-danger btn-xs"
+                    onclick="deleteCourse(this)">Xóa</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="course-code">IT201</td>
+                <td>JavaScript nâng cao</td>
+                <td>40 giờ</td>
+                <td class="price">2.000.000 đ</td>
+                <td><span class="status">Đang mở</span></td>
+                <td>
+                  <button class="btn btn-primary btn-xs action-btn"
+                    onclick="editCourse(this)">Sửa</button>
+                  <button class="btn btn-danger btn-xs"
+                    onclick="deleteCourse(this)">Xóa</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="course-code">IT202</td>
+                <td>Python cho dữ liệu</td>
+                <td>45 giờ</td>
+                <td class="price">2.200.000 đ</td>
+                <td><span class="status">Đang mở</span></td>
+                <td>
+                  <button class="btn btn-primary btn-xs action-btn"
+                    onclick="editCourse(this)">Sửa</button>
+                  <button class="btn btn-danger btn-xs"
+                    onclick="deleteCourse(this)">Xóa</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="course-code">IT301</td>
+                <td>Cơ sở dữ liệu SQL</td>
+                <td>36 giờ</td>
+                <td class="price">1.800.000 đ</td>
+                <td><span class="status">Đang mở</span></td>
+                <td>
+                  <button class="btn btn-primary btn-xs action-btn"
+                    onclick="editCourse(this)">Sửa</button>
+                  <button class="btn btn-danger btn-xs"
+                    onclick="deleteCourse(this)">Xóa</button>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- MODAL THÊM / SỬA -->
+<div class="modal fade" id="courseModal">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <button class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title" id="modalTitle">Thêm khóa học</h4>
+      </div>
+
+      <div class="modal-body">
+
+        <input type="hidden" id="editRow">
+
+        <div class="form-group">
+          <label>Mã khóa học</label>
+          <input id="code" class="form-control"
+            placeholder="Ví dụ: IT401">
+        </div>
+
+        <div class="form-group">
+          <label>Tên khóa học</label>
+          <input id="name" class="form-control"
+            placeholder="Nhập tên khóa học">
+        </div>
+
+        <div class="form-group">
+          <label>Thời lượng</label>
+          <input id="duration" class="form-control"
+            placeholder="Ví dụ: 30 giờ">
+        </div>
+
+        <div class="form-group">
+          <label>Học phí</label>
+          <input id="fee" class="form-control"
+            placeholder="Ví dụ: 1.500.000 đ">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal">
+          Hủy
+        </button>
+        <button class="btn btn-primary" onclick="saveCourse()">
+          Lưu thông tin
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL XÓA -->
+<div class="modal fade" id="confirmModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h4 class="modal-title">Xác nhận xóa</h4>
+      </div>
+
+      <div class="modal-body">
+        Bạn có chắc chắn muốn xóa khóa học này không?
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal">
+          Hủy
+        </button>
+        <button class="btn btn-danger" onclick="confirmDelete()">
+          Xóa khóa học
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  © 2026 Course Management System
+</footer>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<script>
+var deleteRow = null;
+
+function newCourse() {
+  document.getElementById('modalTitle').textContent = 'Thêm khóa học';
+  document.getElementById('editRow').value = '';
+  ['code','name','duration','fee'].forEach(id =>
+    document.getElementById(id).value = ''
+  );
+}
+
+function editCourse(btn) {
+  var row = btn.closest('tr');
+  var cells = row.cells;
+
+  document.getElementById('modalTitle').textContent = 'Sửa khóa học';
+  document.getElementById('editRow').value =
+    Array.from(row.parentNode.children).indexOf(row);
+
+  ['code','name','duration','fee'].forEach((id,i) =>
+    document.getElementById(id).value = cells[i].textContent.trim()
+  );
+
+  $('#courseModal').modal('show');
+}
+
+function saveCourse() {
+  var values = ['code','name','duration','fee'].map(id =>
+    document.getElementById(id).value.trim()
+  );
+
+  if (values.some(v => !v)) {
+    alert('Vui lòng nhập đầy đủ thông tin!');
+    return;
+  }
+
+  var table = document.getElementById('courseTable');
+  var index = document.getElementById('editRow').value;
+
+  var row = index === '' ? table.insertRow() : table.rows[index];
+
+  row.innerHTML = `
+    <td class="course-code">${escapeHTML(values[0])}</td>
+    <td>${escapeHTML(values[1])}</td>
+    <td>${escapeHTML(values[2])}</td>
+    <td class="price">${escapeHTML(values[3])}</td>
+    <td><span class="status">Đang mở</span></td>
+    <td>
+      <button class="btn btn-primary btn-xs action-btn"
+        onclick="editCourse(this)">Sửa</button>
+      <button class="btn btn-danger btn-xs"
+        onclick="deleteCourse(this)">Xóa</button>
+    </td>
+  `;
+
+  $('#courseModal').modal('hide');
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;',
+      '"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function deleteCourse(btn) {
+  deleteRow = btn.closest('tr');
+  $('#confirmModal').modal('show');
+}
+
+function confirmDelete() {
+  if (deleteRow) deleteRow.remove();
+  deleteRow = null;
+  $('#confirmModal').modal('hide');
+}
+
+document.getElementById('searchInput').addEventListener('input',function() {
+  var keyword = this.value.toLowerCase();
+
+  document.querySelectorAll('#courseTable tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase()
+      .includes(keyword) ? '' : 'none';
+  });
+});
+</script>
+
+</body>
+</html>

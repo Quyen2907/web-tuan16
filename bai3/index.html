@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký học phần | Student Portal</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+:root {
+    --primary: #5948e8;
+    --secondary: #8174ff;
+    --dark: #20234e;
+    --text: #343954;
+    --muted: #858ba2;
+    --bg: #f3f4fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 5% 15%, #e5e2ff, transparent 30%),
+        radial-gradient(circle at 95% 90%, #e3eaff, transparent 30%),
+        var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 72px;
+    margin-bottom: 0;
+    background: rgba(255,255,255,.96);
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 4px 25px rgba(30,30,80,.07);
+    backdrop-filter: blur(15px);
+}
+
+.navbar-brand {
+    height: 72px;
+    padding-top: 24px;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--primary) !important;
+}
+
+.navbar-brand .glyphicon {
+    margin-right: 8px;
+}
+
+.navbar-default .navbar-nav > li > a {
+    padding-top: 25px;
+    padding-bottom: 25px;
+    font-weight: 650;
+    color: var(--text);
+}
+
+.navbar-default .navbar-nav > li > a:hover {
+    color: var(--primary);
+}
+
+.navbar-form {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.navbar-form .form-control {
+    border-radius: 9px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 0 105px;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.18), transparent 25%),
+        linear-gradient(120deg, #20234e, #5948e8 65%, #8174ff);
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 55px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: 5%;
+    top: -230px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: slideUp .8s ease;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+    margin: 20px 0 12px;
+}
+
+.hero p {
+    color: rgba(255,255,255,.8);
+    font-size: 16px;
+}
+
+/* MAIN CONTAINER */
+
+.main-container {
+    position: relative;
+    margin-top: -55px;
+    padding-bottom: 70px;
+    z-index: 5;
+}
+
+.form-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 38px 45px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(35,35,100,.10);
+    animation: slideUp .9s ease;
+}
+
+/* FORM HEADER */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-heading .heading-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    border-radius: 19px;
+    background: #efedff;
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.form-heading h2 {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--dark);
+    margin: 0 0 10px;
+}
+
+.form-heading p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.required-note {
+    color: #e04c69;
+    font-weight: 700;
+}
+
+/* FORM SECTION */
+
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 13px;
+    margin: 28px 0 25px;
+    border-bottom: 1px solid #eeeefa;
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.form-section-title .glyphicon {
+    color: var(--primary);
+}
+
+.form-horizontal .control-label {
+    text-align: left;
+    color: #454b68;
+    font-size: 13px;
+    font-weight: 750;
+    padding-top: 12px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-control {
+    height: 45px;
+    padding: 10px 14px;
+    border: 1px solid #e3e5ef;
+    border-radius: 10px;
+    background: #fcfcff;
+    box-shadow: none !important;
+    color: var(--text);
+    transition: .25s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(89,72,232,.10) !important;
+}
+
+textarea.form-control {
+    height: auto;
+    resize: vertical;
+}
+
+.form-control::placeholder {
+    color: #a9aec0;
+}
+
+/* RADIO */
+
+.radio-inline {
+    padding-top: 8px;
+    margin-right: 12px;
+    color: #59617a;
+    font-weight: 600;
+}
+
+.radio-inline input {
+    accent-color: var(--primary);
+}
+
+/* CHECKBOX */
+
+.checkbox {
+    color: #626983;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.checkbox input {
+    accent-color: var(--primary);
+}
+
+/* BUTTON */
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(89,72,232,.23);
+    transition: .3s;
+}
+
+.btn-submit:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(89,72,232,.32);
+}
+
+.btn-submit:active {
+    transform: scale(.98);
+}
+
+/* NOTICE */
+
+.notice {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 11px;
+    background: #f2f1ff;
+    color: #69629c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.notice .glyphicon {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+    display: none;
+    padding: 16px;
+    margin-bottom: 22px;
+    border: 1px solid #bce8cf;
+    border-radius: 10px;
+    background: #effaf3;
+    color: #21844d;
+    font-weight: 650;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 27px 15px;
+    background: var(--dark);
+    color: rgba(255,255,255,.65);
+    text-align: center;
+    font-size: 12px;
+}
+
+.footer strong {
+    color: white;
+}
+
+/* ANIMATION */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:767px) {
+    .hero {
+        padding: 50px 0 90px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .form-card {
+        padding: 27px 20px;
+        border-radius: 16px;
+    }
+
+    .form-heading h2 {
+        font-size: 23px;
+    }
+
+    .form-horizontal .control-label {
+        padding-bottom: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .navbar-form {
+        border: none;
+        box-shadow: none;
+        padding: 10px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *:before, *:after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-default">
+<div class="container">
+
+    <div class="navbar-header">
+        <button type="button"
+                class="navbar-toggle collapsed"
+                data-toggle="collapse"
+                data-target="#menu"
+                aria-expanded="false">
+
+            <span class="sr-only">Mở menu</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+
+        <a class="navbar-brand" href="#">
+            <span class="glyphicon glyphicon-education"></span>
+            Student Portal
+        </a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="nav navbar-nav navbar-right">
+            <li>
+                <a href="#">
+                    <span class="glyphicon glyphicon-home"></span>
+                    Trang chủ
+                </a>
+            </li>
+        </ul>
+
+        <form class="navbar-form navbar-right form-inline"
+              role="search"
+              id="searchForm">
+
+            <div class="form-group">
+                <input type="search"
+                       id="searchInput"
+                       class="form-control"
+                       placeholder="Tìm học phần">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span class="glyphicon glyphicon-search"></span>
+            </button>
+        </form>
+
+    </div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+<div class="container">
+    <div class="hero-content">
+
+        <span class="hero-label">
+            <span class="glyphicon glyphicon-book"></span>
+            STUDENT REGISTRATION
+        </span>
+
+        <h1>Đăng ký học phần</h1>
+
+        <p>
+            Hệ thống đăng ký học tập trực tuyến.
+            Hoàn thành thông tin để đăng ký học phần mong muốn.
+        </p>
+
+    </div>
+</div>
+</header>
+
+<!-- MAIN FORM -->
+
+<main class="container main-container">
+
+<div class="form-card">
+
+    <!-- HEADING -->
+
+    <div class="form-heading">
+
+        <div class="heading-icon">
+            <span class="glyphicon glyphicon-edit"></span>
+        </div>
+
+        <h2>Phiếu đăng ký học phần</h2>
+
+        <p>
+            Vui lòng điền đầy đủ thông tin bên dưới.
+            Các mục có dấu <span class="required-note">*</span> là bắt buộc.
+        </p>
+
+    </div>
+
+    <div id="successMessage" class="success-message" role="status">
+        <span class="glyphicon glyphicon-ok-circle"></span>
+        Đăng ký đã được kiểm tra thành công!
+    </div>
+
+    <!-- REGISTRATION FORM -->
+
+    <form class="form-horizontal" id="registrationForm">
+
+        <!-- PERSONAL INFORMATION -->
+
+        <div class="form-section-title">
+            <span class="glyphicon glyphicon-user"></span>
+            THÔNG TIN CÁ NHÂN
+        </div>
+
+        <div class="form-group">
+            <label for="hoten" class="col-sm-3 control-label">
+                Họ và tên <span class="required-note">*</span>
+            </label>
+
+            <div class="col-sm-9">
+                <input type="text"
+                       id="hoten"
+                       class="form-control"
+                       placeholder="Ví dụ: Nguyễn Văn A"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email" class="col-sm-3 control-label">
+                Email <span class="required-note">*</span>
+            </label>
+
+            <div class="col-sm-9">
+                <input type="email"
+                       id="email"
+                       class="form-control"
+                       placeholder="ten@email.com"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="sdt" class="col-sm-3 control-label">
+                Số điện thoại <span class="required-note">*</span>
+            </label>
+
+            <div class="col-sm-9">
+                <input type="tel"
+                       id="sdt"
+                       class="form-control"
+                       placeholder="09xx xxx xxx"
+                       pattern="[0-9+\s]{9,15}"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ngaysinh" class="col-sm-3 control-label">
+                Ngày sinh <span class="required-note">*</span>
+            </label>
+
+            <div class="col-sm-9">
+                <input type="date"
+                       id="ngaysinh"
+                       class="form-control"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-sm-3 control-label">
+                Giới tính
+            </label>
+
+            <div class="col-sm-9">
+
+                <label class="radio-inline">
+                    <input type="radio"
+                           name="gioitinh"
+                           value="nam"
+                           required>
+                    Nam
+                </label>
+
+                <label class="radio-inline">
+                    <input type="radio"
+                           name="gioitinh"
+                           value="nu">
+                    Nữ
+                </label>
+
+                <label class="radio-inline">
+                    <input type="radio"
+                           name="gioitinh"
+                           value="khac">
+                    Khác
+                </label>
+
+            </div>
+        </div>
+
+        <!-- COURSE INFORMATION -->
+
+        <div class="form-section-title">
+            <span class="glyphicon glyphicon-education"></span>
+            THÔNG TIN HỌC PHẦN
+        </div>
+
+        <div class="form-group">
+            <label for="hocphan" class="col-sm-3 control-label">
+                Học phần <span class="required-note">*</span>
+            </label>
+
+            <div class="col-sm-9">
+                <select id="hocphan"
+                        class="form-control"
+                        required>
+
+                    <option value="">-- Chọn học phần --</option>
+
+                    <option>Thiết kế web với HTML, CSS</option>
+
+                    <option>Thiết kế web với Bootstrap</option>
+
+                    <option>JavaScript nâng cao</option>
+
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ghichu" class="col-sm-3 control-label">
+                Ghi chú
+            </label>
+
+            <div class="col-sm-9">
+                <textarea id="ghichu"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Nhập ghi chú nếu có..."></textarea>
+            </div>
+        </div>
+
+        <!-- TERMS -->
+
+        <div class="form-section-title">
+            <span class="glyphicon glyphicon-check"></span>
+            XÁC NHẬN ĐĂNG KÝ
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+
+                <div class="checkbox">
+                    <label>
+                        <input type="checkbox" id="terms" required>
+                        Tôi đồng ý với điều khoản đăng ký học phần.
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SUBMIT -->
+
+        <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+
+                <button type="submit" class="btn-submit">
+                    <span class="glyphicon glyphicon-send"></span>
+                    &nbsp; ĐĂNG KÝ HỌC PHẦN
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+        <span class="glyphicon glyphicon-info-sign"></span>
+        <div>
+            <strong>Lưu ý:</strong>
+            Vui lòng kiểm tra chính xác thông tin trước khi đăng ký.
+            Đây là giao diện thực hành, biểu mẫu chưa kết nối hệ thống lưu trữ dữ liệu.
+        </div>
+    </div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <strong>STUDENT PORTAL</strong>
+    <p class="mb-0" style="margin-top:8px">
+        Hệ thống đăng ký học phần · 2026
+    </p>
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<script>
+// Giới hạn ngày sinh không được ở tương lai
+const birthday = document.getElementById("ngaysinh");
+birthday.max = new Date().toISOString().split("T")[0];
+
+// Kiểm tra và xử lý form
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    const name = document.getElementById("hoten").value.trim();
+
+    if (!name) {
+        alert("Vui lòng nhập họ và tên!");
+        return;
+    }
+
+    document.getElementById("successMessage").style.display = "block";
+
+    document.getElementById("successMessage").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+// Tìm kiếm học phần trong danh sách
+document.getElementById("searchForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const keyword = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const select = document.getElementById("hocphan");
+
+    if (!keyword) {
+        alert("Vui lòng nhập tên học phần cần tìm!");
+        return;
+    }
+
+    const options = Array.from(select.options);
+
+    const found = options.find(function(option) {
+        return option.value &&
+               option.text.toLowerCase().includes(keyword);
+    });
+
+    if (found) {
+        select.value = found.value;
+        select.focus();
+    } else {
+        alert("Không tìm thấy học phần phù hợp!");
+    }
+
+});
+</script>
+
+</body>
+</html>

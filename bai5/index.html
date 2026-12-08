@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Co. | Giải pháp số doanh nghiệp</title>
+
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<style>
+:root {
+    --primary: #5948e8;
+    --secondary: #8174ff;
+    --dark: #20234e;
+    --text: #373b57;
+    --muted: #858ba2;
+    --bg: #f4f5fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+body {
+    margin: 0;
+    background: white;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    min-height: 72px;
+    margin-bottom: 0;
+    border: none;
+    border-radius: 0;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 4px 25px rgba(30,30,80,.07);
+    transition: .3s;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 5px 25px rgba(30,30,80,.13);
+}
+
+.navbar-brand {
+    height: 72px;
+    padding-top: 24px;
+    color: var(--primary) !important;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+.navbar-default .navbar-nav > li > a {
+    padding-top: 26px;
+    padding-bottom: 26px;
+    color: var(--text);
+    font-weight: 700;
+    transition: .25s;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li.active > a {
+    color: var(--primary);
+    background: transparent;
+}
+
+.navbar-default .navbar-toggle {
+    margin-top: 18px;
+    border-color: #e8e6ff;
+}
+
+.navbar-default .navbar-toggle .icon-bar {
+    background: var(--primary);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
+    color: white;
+
+    background:
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,.18), transparent 23%),
+        radial-gradient(circle at 10% 90%, rgba(129,116,255,.3), transparent 30%),
+        linear-gradient(120deg, #20234e, #5948e8 65%, #8174ff);
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 55px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    top: -240px;
+    right: 5%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+    bottom: -170px;
+    left: 8%;
+    animation: float 7s ease-in-out infinite reverse;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: slideUp .9s ease;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    max-width: 750px;
+    margin: 25px 0 18px;
+    font-size: 51px;
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.hero .lead {
+    max-width: 650px;
+    margin-bottom: 32px;
+    color: rgba(255,255,255,.82);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.btn-accent {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 850;
+    transition: .3s;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    color: white;
+    background: var(--dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.2);
+}
+
+/* ================= GENERAL SECTION ================= */
+
+.section {
+    padding: 90px 0;
+}
+
+.section-alt {
+    background: var(--bg);
+}
+
+.section-title {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.section-title h2 {
+    margin: 0 0 15px;
+    color: var(--dark);
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.section-title span {
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.section-subtitle {
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f0eeff, #f8f7ff);
+    transition: .4s;
+}
+
+.about-img:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(89,72,232,.12);
+}
+
+.about-content {
+    padding: 15px 15px 15px 35px;
+}
+
+.about-content h2 {
+    margin: 10px 0 22px;
+    color: var(--dark);
+    font-size: 33px;
+    font-weight: 900;
+}
+
+.about-content > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.about-list {
+    margin-top: 28px;
+}
+
+.about-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.about-list .glyphicon {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+/* ================= SERVICES ================= */
+
+.service {
+    min-height: 245px;
+    padding: 32px 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ebebf5;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 7px 25px rgba(40,40,100,.045);
+    transition: .35s;
+}
+
+.service:hover {
+    transform: translateY(-10px);
+    border-color: #d3ccff;
+    box-shadow: 0 18px 40px rgba(89,72,232,.12);
+}
+
+.icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    border-radius: 19px;
+    background: #efedff;
+    color: var(--primary);
+    font-size: 27px;
+    transition: .35s;
+}
+
+.service:hover .icon-circle {
+    color: white;
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.service h3 {
+    margin: 0 0 15px;
+    color: var(--dark);
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.service p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ================= TEAM ================= */
+
+.team-card {
+    padding: 25px;
+    border: 1px solid #ececf5;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(30,30,80,.05);
+}
+
+.team-card .table {
+    margin-bottom: 0;
+    border: none;
+}
+
+.team-card .table > thead > tr > th {
+    padding: 17px 15px;
+    border: none;
+    background: linear-gradient(110deg, #29285e, #5948e8);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.team-card .table > tbody > tr > td {
+    padding: 18px 15px;
+    border-color: #efeff6;
+    color: #5d637b;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.team-card .table-striped > tbody > tr:nth-of-type(odd) {
+    background: #f8f7ff;
+}
+
+.team-card .table > tbody > tr {
+    transition: .2s;
+}
+
+.team-card .table > tbody > tr:hover {
+    background: #efedff;
+}
+
+.team-position {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #efedff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-card {
+    padding: 35px;
+    border: 1px solid #ececf5;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(30,30,80,.07);
+}
+
+.contact-card label {
+    margin-bottom: 9px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.contact-card .form-control {
+    height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #e5e5f0;
+    border-radius: 10px;
+    background: #fcfcff;
+    box-shadow: none;
+    transition: .25s;
+}
+
+.contact-card textarea.form-control {
+    height: auto;
+    resize: vertical;
+}
+
+.contact-card .form-control:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(89,72,232,.1);
+}
+
+.contact-card .form-group {
+    margin-bottom: 22px;
+}
+
+.btn-submit {
+    height: 49px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 14px;
+    font-weight: 850;
+    transition: .3s;
+}
+
+.btn-submit:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 23px rgba(89,72,232,.25);
+}
+
+.success-message {
+    display: none;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #bce8cf;
+    border-radius: 10px;
+    background: #effaf3;
+    color: #21844d;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    padding: 35px 15px;
+    background: var(--dark);
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+}
+
+.footer-brand {
+    margin-bottom: 12px;
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.footer a {
+    color: #b4aaff;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+/* ================= BACK TO TOP ================= */
+
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+    display: none;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 7px 20px rgba(89,72,232,.3);
+    transition: .3s;
+}
+
+.back-top:hover {
+    transform: translateY(-5px);
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .75s ease, transform .75s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:767px) {
+
+    .navbar-collapse {
+        background: white;
+        border-top: 1px solid #eee;
+    }
+
+    .navbar-default .navbar-nav > li > a {
+        padding: 13px 15px;
+    }
+
+    .hero {
+        min-height: 490px;
+        padding: 90px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero .lead {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-title h2,
+    .about-content h2 {
+        font-size: 28px;
+    }
+
+    .about-content {
+        padding: 30px 5px 0;
+    }
+
+    .about-img {
+        max-height: 290px;
+    }
+
+    .service {
+        min-height: auto;
+    }
+
+    .team-card {
+        padding: 12px;
+    }
+
+    .contact-card {
+        padding: 23px 18px;
+    }
+
+    .footer {
+        padding: 30px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-default navbar-fixed-top" id="mainNavbar">
+<div class="container">
+
+    <div class="navbar-header">
+
+        <button type="button"
+                class="navbar-toggle collapsed"
+                data-toggle="collapse"
+                data-target="#menu">
+
+            <span class="sr-only">Mở menu</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+
+        </button>
+
+        <a class="navbar-brand" href="#home">
+            <span class="glyphicon glyphicon-briefcase"></span>
+            ABC Co.
+        </a>
+
+    </div>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="nav navbar-nav navbar-right">
+
+            <li><a href="#about">Giới thiệu</a></li>
+            <li><a href="#services">Dịch vụ</a></li>
+            <li><a href="#team">Đội ngũ</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+
+        </ul>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+<div class="container">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            <span class="glyphicon glyphicon-star"></span>
+            DIGITAL SOLUTIONS
+        </span>
+
+        <h1>Giải pháp số cho doanh nghiệp</h1>
+
+        <p class="lead">
+            Thiết kế và phát triển website, phần mềm theo nhu cầu của bạn.
+            Đồng hành cùng doanh nghiệp trên hành trình chuyển đổi số.
+        </p>
+
+        <a href="#contact" class="btn btn-accent btn-lg">
+            <span class="glyphicon glyphicon-send"></span>
+            &nbsp; Liên hệ ngay
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="section">
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-xs-12 col-md-6 reveal">
+
+            <img src="img/office.svg"
+                 class="img-responsive about-img"
+                 alt="Văn phòng công ty ABC">
+
+        </div>
+
+        <div class="col-xs-12 col-md-6 reveal">
+
+            <div class="about-content">
+
+                <span class="hero-badge"
+                      style="background:#efedff;color:#5948e8;border:none">
+                    ABOUT OUR COMPANY
+                </span>
+
+                <h2>Giới thiệu</h2>
+
+                <p>
+                    Chúng tôi là đội ngũ trẻ, làm việc tận tâm,
+                    đúng hẹn và luôn lắng nghe khách hàng.
+                    ABC Co. hướng đến việc cung cấp những giải pháp
+                    công nghệ hiệu quả và phù hợp.
+                </p>
+
+                <ul class="list-unstyled about-list">
+
+                    <li>
+                        <span class="glyphicon glyphicon-ok-circle"></span>
+                        Thành lập năm 2020
+                    </li>
+
+                    <li>
+                        <span class="glyphicon glyphicon-ok-circle"></span>
+                        Hơn 50 dự án đã triển khai
+                    </li>
+
+                    <li>
+                        <span class="glyphicon glyphicon-ok-circle"></span>
+                        Hỗ trợ kỹ thuật 24/7
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section id="services" class="section section-alt">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>Dịch vụ của chúng tôi</h2>
+
+        <span></span>
+
+        <p class="section-subtitle">
+            Những giải pháp công nghệ giúp doanh nghiệp phát triển.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-xs-12 col-sm-4 reveal">
+
+            <div class="service">
+
+                <div class="icon-circle">
+                    <span class="glyphicon glyphicon-globe"></span>
+                </div>
+
+                <h3>Website</h3>
+
+                <p>
+                    Thiết kế web responsive, chuẩn SEO cơ bản.
+                    Giao diện hiện đại và thân thiện với người dùng.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-xs-12 col-sm-4 reveal">
+
+            <div class="service">
+
+                <div class="icon-circle">
+                    <span class="glyphicon glyphicon-phone"></span>
+                </div>
+
+                <h3>Ứng dụng</h3>
+
+                <p>
+                    Phát triển ứng dụng di động cho Android và iOS,
+                    tối ưu trải nghiệm trên nhiều thiết bị.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-xs-12 col-sm-4 reveal">
+
+            <div class="service">
+
+                <div class="icon-circle">
+                    <span class="glyphicon glyphicon-cog"></span>
+                </div>
+
+                <h3>Bảo trì</h3>
+
+                <p>
+                    Hỗ trợ kỹ thuật và cập nhật lâu dài,
+                    đảm bảo hệ thống hoạt động ổn định.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= TEAM ================= -->
+
+<section id="team" class="section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>Đội ngũ của chúng tôi</h2>
+
+        <span></span>
+
+        <p class="section-subtitle">
+            Những thành viên đồng hành cùng ABC Co.
+        </p>
+
+    </div>
+
+    <div class="team-card reveal">
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Vị trí</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>Nguyễn Văn A</strong></td>
+                        <td>
+                            <span class="team-position">Trưởng nhóm</span>
+                        </td>
+                        <td>a@abc.vn</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Trần Thị B</strong></td>
+                        <td>
+                            <span class="team-position">Thiết kế</span>
+                        </td>
+                        <td>b@abc.vn</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Lê Văn C</strong></td>
+                        <td>
+                            <span class="team-position">Lập trình</span>
+                        </td>
+                        <td>c@abc.vn</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="section section-alt">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>Liên hệ với chúng tôi</h2>
+
+        <span></span>
+
+        <p class="section-subtitle">
+            Hãy gửi thông tin để chúng tôi có thể hỗ trợ bạn.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-xs-12 col-md-6 col-md-offset-3 reveal">
+
+            <div class="contact-card">
+
+                <div id="successMessage" class="success-message" role="status">
+                    <span class="glyphicon glyphicon-ok-circle"></span>
+                    Cảm ơn bạn! Thông tin đã được kiểm tra thành công.
+                </div>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+
+                        <label for="ten">Họ tên *</label>
+
+                        <input type="text"
+                               id="ten"
+                               class="form-control"
+                               placeholder="Nhập họ và tên"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="mail">Email *</label>
+
+                        <input type="email"
+                               id="mail"
+                               class="form-control"
+                               placeholder="example@email.com"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="nd">Nội dung *</label>
+
+                        <textarea id="nd"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Nhập nội dung cần liên hệ..."
+                                  required></textarea>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-block btn-submit">
+
+                        <span class="glyphicon glyphicon-send"></span>
+                        &nbsp; GỬI TIN NHẮN
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="container text-center">
+
+    <div class="footer-brand">
+        <span class="glyphicon glyphicon-briefcase"></span>
+        ABC Co.
+    </div>
+
+    <p>
+        &copy; 2026 ABC Co. Bảo lưu mọi quyền.
+        &middot;
+        <a href="#home">Về đầu trang ↑</a>
+    </p>
+
+</div>
+
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button class="back-top"
+        id="backTop"
+        aria-label="Về đầu trang">
+
+    <span class="glyphicon glyphicon-chevron-up"></span>
+
+</button>
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<script>
+
+// Navbar và nút quay lại đầu trang
+$(window).on('scroll', function() {
+
+    var scrollTop = $(this).scrollTop();
+
+    if (scrollTop > 50) {
+        $('#mainNavbar').addClass('scrolled');
+    } else {
+        $('#mainNavbar').removeClass('scrolled');
+    }
+
+    if (scrollTop > 350) {
+        $('#backTop').fadeIn(200);
+    } else {
+        $('#backTop').fadeOut(200);
+    }
+
+});
+
+// Nút quay lại đầu trang
+$('#backTop').on('click', function() {
+
+    $('html, body').animate({
+        scrollTop: 0
+    }, 600);
+
+});
+
+// Tự động đóng menu sau khi chọn mục trên điện thoại
+$('.navbar-nav a').on('click', function() {
+
+    if ($('.navbar-toggle').is(':visible')) {
+        $('.navbar-collapse').collapse('hide');
+    }
+
+});
+
+// Hiệu ứng xuất hiện khi cuộn trang
+if ('IntersectionObserver' in window) {
+
+    var observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(function(element) {
+        observer.observe(element);
+    });
+
+} else {
+
+    document.querySelectorAll('.reveal').forEach(function(element) {
+        element.classList.add('visible');
+    });
+
+}
+
+// Xử lý form liên hệ
+$('#contactForm').on('submit', function(event) {
+
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    $('#successMessage').stop(true, true).fadeIn(300);
+
+    $('html, body').animate({
+        scrollTop: $('#successMessage').offset().top - 100
+    }, 500);
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
